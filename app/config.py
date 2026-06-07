@@ -14,10 +14,8 @@ CACHE_DIR.mkdir(exist_ok=True)
 EMBEDDINGS_CACHE_DIR.mkdir(exist_ok=True)
 
 # Gemini Model Settings
-# FIX #1: "gemini-flash-latest" does not exist — causes 404 from the API on every question.
-# Use the actual published model name below.
-QA_MODEL_NAME: str = "gemini-2.5-flash-preview-05-20"
-EMBEDDING_MODEL_NAME: str = "models/gemini-embedding-001"
+QA_MODEL_NAME: str = "models/gemini-3.1-flash-lite"
+EMBEDDING_MODEL_NAME: str = "models/gemini-embedding-2"
 
 # RAG Configuration
 CHUNK_SIZE: int = 1000
@@ -35,5 +33,5 @@ ALLOWED_EXTENSIONS: Set[str] = {".pdf"}
 RATE_LIMIT_HOURS: int = 1
 RATE_LIMIT_MAX_REQUESTS: int = 10
 
-# Vector Dimension for models/gemini-embedding-001
+# Vector Dimension for models/gemini-embedding-2
 EMBEDDING_DIMENSION: int = 3072

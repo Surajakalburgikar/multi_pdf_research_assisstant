@@ -334,6 +334,21 @@ with st.sidebar:
     else:
         st.success("✅ Gemini API connected")
         
+    # Model Selector Card
+    selected_model_label = st.selectbox(
+        "QA Generation Model",
+        options=["Gemini 3.1 Flash Lite", "Gemini 2.5 Flash Lite"],
+        index=0,
+        help="Select the Gemini model to generate responses."
+    )
+    
+    # Map model label to API name and store in session state
+    model_mapping = {
+        "Gemini 3.1 Flash Lite": "models/gemini-3.1-flash-lite",
+        "Gemini 2.5 Flash Lite": "models/gemini-2.5-flash-lite"
+    }
+    st.session_state.qa_model_override = model_mapping[selected_model_label]
+    
     # Rate Limiting UI
     remaining_reqs = get_remaining_requests()
     st.markdown(

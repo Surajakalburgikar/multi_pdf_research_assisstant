@@ -20,7 +20,8 @@ def get_cached_embeddings(file_hash: str) -> Optional[Dict[str, Any]]:
         Dict with keys: 'chunks' (List[Dict]) and 'embeddings' (np.ndarray or List[List[float]])
         or None if not cached.
     """
-    cache_path = config.EMBEDDINGS_CACHE_DIR / f"{file_hash}.pkl"
+    model_suffix = config.EMBEDDING_MODEL_NAME.replace('/', '_')
+    cache_path = config.EMBEDDINGS_CACHE_DIR / f"{file_hash}_{model_suffix}.pkl"
     if cache_path.exists():
         try:
             with open(cache_path, "rb") as f:
@@ -34,7 +35,8 @@ def save_cached_embeddings(file_hash: str, chunks: List[Dict[str, Any]], embeddi
     """
     Cache chunks and embeddings for a PDF.
     """
-    cache_path = config.EMBEDDINGS_CACHE_DIR / f"{file_hash}.pkl"
+    model_suffix = config.EMBEDDING_MODEL_NAME.replace('/', '_')
+    cache_path = config.EMBEDDINGS_CACHE_DIR / f"{file_hash}_{model_suffix}.pkl"
     try:
         data = {
             "chunks": chunks,

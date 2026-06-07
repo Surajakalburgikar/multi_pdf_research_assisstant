@@ -49,8 +49,11 @@ def get_qa_model() -> genai.GenerativeModel:
         max_output_tokens=1024,
     )
     
+    import streamlit as st
+    model_name = st.session_state.get("qa_model_override", config.QA_MODEL_NAME)
+    
     return genai.GenerativeModel(
-        model_name=config.QA_MODEL_NAME,
+        model_name=model_name,
         system_instruction=system_instruction,
         generation_config=generation_config
     )
