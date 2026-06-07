@@ -357,8 +357,21 @@ with st.sidebar:
 
     # File Processing logic
     if uploaded_files:
-        # 1. Validate Upload Count
-        count_ok, count_msg = validate_upload_count(len(st.session_state.processed_files), len(uploaded_files))
+        # Build the incoming hashes dict FIRST so we know exactly how many
+        # are genuinely new (not already in session state).
+        temp_hashes = {}
+        for uf in uploaded_files:
+            fb = uf.read()
+            uf.seek(0)
+            temp_hashes[get_file_hash(fb)] = uf
+
+        truly_new_count = sum(
+            1 for h in temp_hashes if h not in st.session_state.processed_files
+        )
+
+        count_ok, count_msg = validate_upload_count(
+            len(st.session_state.processed_files), truly_new_count
+        )
         if not count_ok:
             st.error(count_msg)
         else:
@@ -552,9 +565,9 @@ else:
                     
                     # Cache the generated Q&A
                     save_cached_answer(user_query, active_hashes, ans, retrieved_sources)
-                
-                # Record API request
-                record_request()
+                    
+                    # Record API request
+                    record_request()
                 
                 st.markdown(ans)
                 

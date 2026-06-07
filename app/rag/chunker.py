@@ -61,13 +61,14 @@ def chunk_text_by_page(pages_data: List[Dict[str, any]]) -> List[Dict[str, any]]
                 })
                 chunk_idx += 1
                 
-            # Move start window back by overlap
-            start = end - overlap
-            
-            # Avoid infinite loop if we are not advancing
-            if start >= end:
-                start = end
-            if end >= text_len:
+            # FIX #6: Infinite loop prevention.
+            # Always ensure the new start is strictly greater than the old
+            # start, regardless of where word alignment placed `end`.
+            # We advance by at least 1 character past the current start.
+            new_start = end - overlap
+            start = max(new_start, start + 1)
+
+            if start >= text_len:
                 break
                 
     return chunks

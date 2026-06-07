@@ -14,8 +14,9 @@ CACHE_DIR.mkdir(exist_ok=True)
 EMBEDDINGS_CACHE_DIR.mkdir(exist_ok=True)
 
 # Gemini Model Settings
-# Using gemini-flash-latest for low-cost, high daily quota QA answers
-QA_MODEL_NAME: str = "gemini-flash-latest"
+# FIX #1: "gemini-flash-latest" does not exist — causes 404 from the API on every question.
+# Use the actual published model name below.
+QA_MODEL_NAME: str = "gemini-2.5-flash-preview-05-20"
 EMBEDDING_MODEL_NAME: str = "models/gemini-embedding-001"
 
 # RAG Configuration

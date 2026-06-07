@@ -3,9 +3,12 @@ import sys
 from pathlib import Path
 from typing import Any, Dict
 
-# Create logs directory
+# FIX #8: Wrap the logs directory creation in a try/except.
+# On Streamlit Cloud the filesystem outside the project directory is read-only.
+# A crash here at import time would silently kill the entire app before it starts.
+# If file logging is unavailable, fall back to stderr-only logging.
+
 LOGS_DIR: Path = Path(__file__).resolve().parent.parent.parent / "logs"
-LOGS_DIR.mkdir(exist_ok=True)
 LOG_FILE: Path = LOGS_DIR / "app_errors.log"
 
 # Setup custom logger configuration directly (so Streamlit does not override it)
@@ -15,14 +18,23 @@ logger.setLevel(logging.ERROR)
 # Avoid adding handlers multiple times if the module is reloaded
 if not logger.handlers:
     formatter = logging.Formatter('%(asctime)s - %(name)s - %(levelname)s - %(message)s')
-    
-    file_handler = logging.FileHandler(LOG_FILE, encoding='utf-8')
-    file_handler.setFormatter(formatter)
-    logger.addHandler(file_handler)
-    
+
+    # File handler — only add if we can create the directory
+    try:
+        LOGS_DIR.mkdir(exist_ok=True)
+        file_handler = logging.FileHandler(LOG_FILE, encoding='utf-8')
+        file_handler.setFormatter(formatter)
+        logger.addHandler(file_handler)
+    except Exception:
+        # File logging not available (e.g. read-only filesystem on Streamlit Cloud).
+        # Stderr handler below will still capture all errors.
+        pass
+
+    # Stderr handler always added — guaranteed to work everywhere
     stream_handler = logging.StreamHandler(sys.stderr)
     stream_handler.setFormatter(formatter)
     logger.addHandler(stream_handler)
+
 
 def log_error(msg: str, error: Exception, context: Dict[str, Any] = None) -> None:
     """
