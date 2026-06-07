@@ -54,7 +54,7 @@ CUSTOM_CSS = """
     }
 
     /* Global styling overrides */
-    html, body, [data-testid="stAppViewContainer"], .stApp {
+    html, body, [data-testid="stAppViewContainer"], .stApp, [data-testid="stHeader"] {
         background-color: var(--background-color) !important;
         color: var(--text-color) !important;
         font-family: var(--font-family) !important;
@@ -69,6 +69,9 @@ CUSTOM_CSS = """
     h1, h2, h3, h4, h5, h6, p, span, label, li, a, div {
         font-family: var(--font-family) !important;
         color: var(--text-color);
+    }
+    [data-testid="stSidebar"] label, [data-testid="stSidebar"] p, [data-testid="stSidebar"] span {
+        color: #1A1A1A !important;
     }
 
     /* Flat Button styling */
@@ -89,7 +92,7 @@ CUSTOM_CSS = """
     }
 
     /* Flat input fields styling */
-    .stTextInput input, .stTextArea textarea, .stNumberInput input, .stSelectbox div[data-baseweb="select"], div[data-baseweb="input"], input, textarea {
+    .stTextInput input, .stTextArea textarea, .stNumberInput input, div[data-baseweb="input"] input, input, textarea {
         border-radius: 0px !important;
         box-shadow: none !important;
         border: 1px solid #1A1A1A !important;
@@ -101,17 +104,46 @@ CUSTOM_CSS = """
         box-shadow: none !important;
     }
 
+    /* Selectbox dropdown overrides */
+    div[data-baseweb="select"] {
+        background-color: #FFFFFF !important;
+        border: 1px solid #1A1A1A !important;
+        border-radius: 0px !important;
+    }
+    div[data-baseweb="select"] * {
+        color: #1A1A1A !important;
+        background-color: transparent !important;
+    }
+    
+    /* Popover menu options */
+    div[data-baseweb="popover"], [data-baseweb="popover"] ul, [data-baseweb="popover"] li {
+        background-color: #FFFFFF !important;
+        color: #1A1A1A !important;
+    }
+    [data-baseweb="popover"] li:hover, [data-baseweb="popover"] li[aria-selected="true"] {
+        background-color: #E8E8E5 !important;
+        color: #1A1A1A !important;
+    }
+
     /* Chat input styling */
     [data-testid="stChatInput"] {
         border-radius: 0px !important;
         box-shadow: none !important;
+        border: 1px solid #1A1A1A !important;
+        background-color: #FFFFFF !important;
+        padding: 0.5rem !important;
     }
     [data-testid="stChatInput"] textarea {
         border-radius: 0px !important;
-        border: 1px solid #1A1A1A !important;
+        border: none !important;
         box-shadow: none !important;
         background-color: #FFFFFF !important;
         color: #1A1A1A !important;
+    }
+    [data-testid="stChatInput"] button {
+        background-color: transparent !important;
+        color: #1A1A1A !important;
+        border: none !important;
     }
 
     /* Chat bubble styling */
@@ -124,16 +156,35 @@ CUSTOM_CSS = """
         margin-bottom: 1rem !important;
         padding: 1rem !important;
     }
+    [data-testid="stChatMessage"] * {
+        color: #1A1A1A !important;
+        background-color: transparent !important;
+    }
+    [data-testid="stChatMessage"] p, [data-testid="stChatMessage"] span, [data-testid="stChatMessage"] li {
+        color: #1A1A1A !important;
+    }
 
     /* File uploader styling */
     [data-testid="stFileUploader"] {
         border: 1px dashed #1A1A1A !important;
         border-radius: 0px !important;
         background-color: #FFFFFF !important;
-        padding: 10px;
+        padding: 10px !important;
     }
     [data-testid="stFileUploader"] section {
+        background-color: #FFFFFF !important;
         border-radius: 0px !important;
+        border: none !important;
+    }
+    [data-testid="stFileUploader"] section * {
+        color: #1A1A1A !important;
+        background-color: transparent !important;
+    }
+    [data-testid="stFileUploader"] button {
+        background-color: #1A1A1A !important;
+        color: #FFFFFF !important;
+        border-radius: 0px !important;
+        border: 1px solid #1A1A1A !important;
     }
 
     /* Expander styling */
