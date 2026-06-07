@@ -1,0 +1,11 @@
+.env
+__pycache__/
+*.pyc
+app_cache/
+logs/
+.pytest_cache/
+*.png
+*.webp
+*.log
+test_pdfs/
+tests/
